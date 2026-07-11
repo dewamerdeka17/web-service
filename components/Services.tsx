@@ -1,6 +1,8 @@
 import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
 import { services } from "@/data/services";
+import { services as seoServices } from "@/data/seo";
+import Link from "next/link";
 
 export function Services() {
   return (
@@ -34,6 +36,9 @@ export function Services() {
             );
           })}
         </div>
+        <nav aria-label="Semua layanan" className="mt-8 flex flex-wrap justify-center gap-3">
+          {seoServices.map((service) => <Link className="focus-ring rounded-xl border border-glass-border px-4 py-2 text-sm font-semibold text-blue-200 hover:text-white" href={`/${service.slug}`} key={service.slug}>{service.title}</Link>)}
+        </nav>
       </div>
     </section>
   );

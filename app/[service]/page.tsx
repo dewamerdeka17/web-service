@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CtaButton } from "@/components/CtaButton";
+import { JsonLd } from "@/components/JsonLd";
+import { blogPosts, services } from "@/data/seo";
+import { buildWhatsAppUrl, siteConfig } from "@/data/site";
+
+export function generateStaticParams() { return services.map(({ slug }) => ({ service: slug })); }
+export async function generateMetadata({ params }: { params: Promise<{ service: string }> }): Promise<Metadata> {
+  const { service } = await params; const item = services.find((entry) => entry.slug === service); if (!item) return {};
+  const url = `${siteConfig.url}/${item.slug}`;
+  return { title: item.title, description: item.description, alternates: { canonical: url }, openGraph: { title: item.title, description: item.description, url, type: "website" }, twitter: { card: "summary_large_image", title: item.title, description: item.description } };
+}
+
+export default async function ServicePage({ params }: { params: Promise<{ service: string }> }) {
+  const { service } = await params; const item = services.find((entry) => entry.slug === service); if (!item) notFound();
+  const related = services.filter((entry) => item.related.includes(entry.slug));
+  const articles = blogPosts.filter((entry) => item.articles.includes(entry.slug));
+  const url = `${siteConfig.url}/${item.slug}`;
+  return <article className="bg-surface py-20"><JsonLd data={{ "@context":"https://schema.org", "@type":"Service", name:item.title, description:item.description, provider:{"@type":"ProfessionalService",name:siteConfig.name,url:siteConfig.url},url }} /><div className="section-shell max-w-5xl"><Breadcrumbs items={[{label:"Beranda",href:"/"},{label:item.title}]} /><header><p className="text-sm font-bold uppercase tracking-widest text-accent-blue">Layanan Dewa Web Service</p><h1 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-6xl">{item.h1}</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">{item.description}</p><CtaButton className="mt-8" variant="whatsapp" href={buildWhatsAppUrl(`Halo Dewa Web Service, saya tertarik dengan ${item.title}.`)}>Konsultasi layanan ini</CtaButton></header><div className="mt-16 grid gap-8 md:grid-cols-2"><section className="glass-card rounded-3xl p-7"><h2 className="text-2xl font-bold text-white">Masalah yang dibantu</h2><p className="mt-4 leading-7 text-slate-300">{item.problem}</p></section><section className="glass-card rounded-3xl p-7"><h2 className="text-2xl font-bold text-white">Solusi yang ditawarkan</h2><p className="mt-4 leading-7 text-slate-300">{item.solution}</p></section></div><section className="mt-14"><h2 className="text-3xl font-bold text-white">Siapa yang cocok?</h2><p className="mt-4 text-lg text-slate-300">{item.audience}</p><h2 className="mt-12 text-3xl font-bold text-white">Fitur yang didapat</h2><ul className="mt-5 grid gap-3 sm:grid-cols-2">{item.features.map((feature)=><li className="glass-card rounded-2xl p-4 text-slate-200" key={feature}>{feature}</li>)}</ul><h2 className="mt-12 text-3xl font-bold text-white">Proses, durasi, dan harga</h2><p className="mt-4 leading-7 text-slate-300">Proses dimulai dari konsultasi, pengumpulan materi, pengerjaan, revisi, dan publikasi. {item.duration} {item.pricing}</p></section><section className="mt-14 grid gap-8 md:grid-cols-2"><div><h2 className="text-2xl font-bold text-white">Layanan terkait</h2><div className="mt-4 grid gap-3">{related.map((entry)=><Link className="glass-card rounded-2xl p-4 text-blue-200 hover:text-white" href={`/${entry.slug}`} key={entry.slug}>{entry.title}</Link>)}</div></div><div><h2 className="text-2xl font-bold text-white">Artikel pendukung</h2><div className="mt-4 grid gap-3">{articles.map((entry)=><Link className="glass-card rounded-2xl p-4 text-blue-200 hover:text-white" href={`/blog/${entry.slug}`} key={entry.slug}>{entry.title}</Link>)}</div></div></section><section className="mt-14 rounded-3xl bg-blue-600/20 p-8"><h2 className="text-2xl font-bold text-white">Pertanyaan umum</h2><h3 className="mt-5 font-bold text-white">Apa yang perlu disiapkan?</h3><p className="mt-2 text-slate-300">Deskripsi bisnis, daftar kebutuhan, materi visual, kontak, dan referensi jika tersedia.</p><h3 className="mt-5 font-bold text-white">Apakah harga final langsung ditentukan?</h3><p className="mt-2 text-slate-300">Tidak. Harga final mengikuti ruang lingkup yang disepakati agar tidak ada fitur atau biaya yang diasumsikan.</p></section></div></article>;
+}

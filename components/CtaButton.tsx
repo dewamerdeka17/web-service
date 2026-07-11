@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 type CtaButtonProps = {
   href: string;
@@ -29,17 +32,19 @@ export function CtaButton({
 }: CtaButtonProps) {
   const isExternal = href.startsWith("http");
   const classes = `focus-ring glow-ring inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-center text-sm font-bold transition-all duration-300 ${variantClass[variant]} ${className}`;
+  const eventName = href.includes("wa.me") ? "whatsapp_click" : href.includes("paket") || href.includes("harga") ? "pricing_view" : href.includes("portfolio") ? "portfolio_view" : "consultation_click";
+  const onClick = () => trackEvent(eventName, { destination: href });
 
   if (isExternal) {
     return (
-      <a href={href} target="_blank" rel="noreferrer" className={classes}>
+      <a href={href} target="_blank" rel="noreferrer" className={classes} onClick={onClick}>
         {children}
       </a>
     );
   }
 
   return (
-    <Link href={href} className={classes}>
+    <Link href={href} className={classes} onClick={onClick}>
       {children}
     </Link>
   );

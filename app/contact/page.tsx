@@ -3,6 +3,7 @@ import { Mail, MapPin, MessageCircle, Send } from "lucide-react";
 import { CtaButton } from "@/components/CtaButton";
 import { SectionHeader } from "@/components/SectionHeader";
 import { buildWhatsAppUrl, siteConfig } from "@/data/site";
+import { ConsultationForm } from "@/components/ConsultationForm";
 
 export const metadata: Metadata = {
   title: "Kontak",
@@ -74,6 +75,7 @@ export default function ContactPage() {
             </CtaButton>
           </div>
         </div>
+        <ConsultationForm />
       </div>
     </section>
   );

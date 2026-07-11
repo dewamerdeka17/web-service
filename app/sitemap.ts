@@ -2,12 +2,20 @@ import type { MetadataRoute } from "next";
 import { portfolioProjects } from "@/data/portfolio";
 import { siteConfig } from "@/data/site";
 import { tokonesiaProducts } from "@/data/tokonesia-products";
+import { blogPosts, services } from "@/data/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/portfolio",
     "/contact",
+    "/kontak",
+    "/harga",
+    "/tentang",
+    "/faq",
+    "/blog",
+    "/tools/checklist-website-umkm",
+    "/tools/estimasi-harga-website",
     "/demo/kopi-senja",
     "/demo/cleanwash-laundry",
     "/demo/fixcomp-service",
@@ -33,6 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.6
   }));
+  const serviceRoutes = services.map((service) => ({ url: `${siteConfig.url}/${service.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.9 }));
+  const blogRoutes = blogPosts.map((post) => ({ url: `${siteConfig.url}/blog/${post.slug}`, lastModified: new Date(post.updated), changeFrequency: "monthly" as const, priority: 0.7 }));
 
-  return [...staticRoutes, ...portfolioRoutes, ...productRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...blogRoutes, ...portfolioRoutes, ...productRoutes];
 }

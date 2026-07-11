@@ -3,7 +3,7 @@ export const siteConfig = {
   tagline: "Website yang bekerja keras untuk bisnis kamu.",
   description:
     "Jasa pembuatan website untuk membantu UMKM, bisnis lokal, dan personal brand tampil kredibel, mudah dipahami, dan mudah dihubungi.",
-  url: "https://dewawebservice.vercel.app",
+  url: process.env.SITE_URL || "https://dewawebservice.vercel.app",
   whatsappNumber: "6285606194973",
   whatsappDisplay: "+62 856-0619-4973",
   whatsappMessage: "Halo saya tertarik membuat website",
