@@ -17,13 +17,18 @@ const navItems = [
   { label: "Kontak", href: "#kontak" }
 ];
 
-function smoothScrollToSection(target: HTMLElement) {
+function getScrollTargetY(target: HTMLElement) {
+  if (target.id === "kontak") {
+    return document.documentElement.scrollHeight - window.innerHeight;
+  }
+
   const navbarHeight =
     document.querySelector("[data-main-navbar]")?.getBoundingClientRect().height ?? 72;
-  const targetY = Math.max(
-    target.getBoundingClientRect().top + window.scrollY - navbarHeight - 16,
-    0
-  );
+  return Math.max(target.getBoundingClientRect().top + window.scrollY - navbarHeight - 16, 0);
+}
+
+function smoothScrollToSection(target: HTMLElement) {
+  const targetY = getScrollTargetY(target);
   const startY = window.scrollY;
   const distance = targetY - startY;
   const duration = 700;
@@ -38,12 +43,8 @@ function smoothScrollToSection(target: HTMLElement) {
   function step(currentTime: number) {
     const elapsed = currentTime - startTime;
     const progress = Math.min(elapsed / duration, 1);
-
     window.scrollTo(0, startY + distance * easeInOutCubic(progress));
-
-    if (progress < 1) {
-      requestAnimationFrame(step);
-    }
+    if (progress < 1) requestAnimationFrame(step);
   }
 
   requestAnimationFrame(step);
@@ -51,41 +52,30 @@ function smoothScrollToSection(target: HTMLElement) {
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    if (pathname !== "/" || !window.location.hash) {
-      return;
-    }
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
+  useEffect(() => {
+    if (pathname !== "/" || !window.location.hash) return;
     const target = document.getElementById(window.location.hash.slice(1));
-
-    if (!target) {
-      return;
-    }
-
-    requestAnimationFrame(() => {
-      smoothScrollToSection(target);
-    });
+    if (!target) return;
+    requestAnimationFrame(() => smoothScrollToSection(target));
   }, [pathname]);
 
-  if (pathname.startsWith("/demo/")) {
-    return null;
-  }
+  if (pathname.startsWith("/demo/")) return null;
 
   function handleNavClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
     setOpen(false);
-
-    if (pathname !== "/" || !href.startsWith("#")) {
-      return;
-    }
-
+    if (pathname !== "/" || !href.startsWith("#")) return;
     const target = document.getElementById(href.slice(1));
-
-    if (!target) {
-      return;
-    }
-
+    if (!target) return;
     event.preventDefault();
     smoothScrollToSection(target);
     window.history.pushState(null, "", href);
@@ -94,24 +84,27 @@ export function Navbar() {
   return (
     <header
       data-main-navbar
-      className="sticky top-0 z-50 border-b border-white/70 bg-white/85 shadow-sm shadow-slate-900/5 backdrop-blur-xl"
+      className={`sticky top-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? "border-b border-glass-border bg-surface/80 shadow-lg shadow-black/20 backdrop-blur-2xl"
+          : "border-b border-transparent bg-transparent"
+      }`}
     >
       <nav className="section-shell flex min-h-20 items-center justify-between gap-4">
         <Link href="/" className="focus-ring rounded-xl">
           <BrandLogo />
         </Link>
 
-        <div className="hidden items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 px-2 py-2 shadow-sm lg:flex">
+        <div className="hidden items-center gap-1 rounded-full border border-glass-border bg-glass px-2 py-2 backdrop-blur-xl lg:flex">
           {navItems.map((item) => {
             const href = pathname === "/" ? item.href : `/${item.href}`;
-
             return (
               <Link
                 key={item.href}
                 href={href}
                 scroll={false}
                 onClick={(event) => handleNavClick(event, item.href)}
-                className="focus-ring rounded-full px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-navy-50 hover:text-navy-800"
+                className="focus-ring rounded-full px-4 py-2 text-sm font-semibold text-slate-400 transition-all duration-200 hover:bg-glass-light hover:text-white"
               >
                 {item.label}
               </Link>
@@ -119,7 +112,7 @@ export function Navbar() {
           })}
         </div>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-3 lg:flex">
           <CtaButton href={buildWhatsAppUrl()} variant="whatsapp" className="min-h-10 px-4 py-2">
             <MessageCircle size={18} aria-hidden="true" />
             Konsultasi Gratis
@@ -131,25 +124,24 @@ export function Navbar() {
           aria-label={open ? "Tutup menu" : "Buka menu"}
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-navy-950 shadow-sm lg:hidden"
+          className="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-xl border border-glass-border bg-glass text-white backdrop-blur lg:hidden"
         >
           {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         </button>
       </nav>
 
       {open ? (
-        <div className="border-t border-slate-200 bg-white/95 backdrop-blur-xl lg:hidden">
+        <div className="border-t border-glass-border bg-surface/95 backdrop-blur-2xl lg:hidden">
           <div className="section-shell grid gap-2 py-4">
             {navItems.map((item) => {
               const href = pathname === "/" ? item.href : `/${item.href}`;
-
               return (
                 <Link
                   key={item.href}
                   href={href}
                   scroll={false}
                   onClick={(event) => handleNavClick(event, item.href)}
-                  className="focus-ring rounded-xl px-3 py-3 font-semibold text-slate-700 hover:bg-navy-50"
+                  className="focus-ring rounded-xl px-3 py-3 font-semibold text-slate-300 transition hover:bg-glass-light hover:text-white"
                 >
                   {item.label}
                 </Link>

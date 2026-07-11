@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle, Search } from "lucide-react";
@@ -17,6 +18,7 @@ type TokonesiaProductBrowserProps = {
 export function TokonesiaProductBrowser({
   initialCategory = "Semua"
 }: TokonesiaProductBrowserProps) {
+  const reduceMotion = useReducedMotion();
   const validInitialCategory = tokonesiaCategories.includes(initialCategory)
     ? initialCategory
     : "Semua";
@@ -72,9 +74,18 @@ export function TokonesiaProductBrowser({
       </div>
 
       {filteredProducts.length > 0 ? (
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
           {filteredProducts.map((product) => (
-            <article key={product.slug} className="overflow-hidden rounded-lg bg-white shadow-sm">
+            <motion.article
+              layout
+              key={product.slug}
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden rounded-lg bg-white shadow-sm"
+            >
               <Link href={`/demo/tokonesia-mini/products/${product.slug}`} className="block">
                 <div className="relative h-56 bg-slate-100">
                   <Image
@@ -113,9 +124,10 @@ export function TokonesiaProductBrowser({
                   </a>
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
-        </div>
+          </AnimatePresence>
+        </motion.div>
       ) : (
         <div className="mt-8 rounded-lg border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
           Produk tidak ditemukan. Coba kata kunci atau kategori lain.

@@ -12,6 +12,7 @@ import {
   Truck,
   WashingMachine
 } from "lucide-react";
+import { DemoReveal } from "@/components/demo/DemoReveal";
 
 export const metadata: Metadata = {
   title: "CleanWash Laundry - Laundry Bersih dan Wangi",
@@ -77,31 +78,31 @@ function SectionTitle({
   description?: string;
 }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <DemoReveal className="mx-auto max-w-2xl text-center">
       <p className="text-sm font-bold uppercase tracking-normal text-sky-600">{eyebrow}</p>
       <h2 className="mt-3 text-3xl font-bold tracking-normal text-slate-950 sm:text-4xl">
         {title}
       </h2>
       {description ? <p className="mt-4 leading-7 text-slate-600">{description}</p> : null}
-    </div>
+    </DemoReveal>
   );
 }
 
 export default function CleanWashLaundryDemoPage() {
   return (
-    <div id="home" className="bg-sky-50 text-slate-900">
+    <div id="home" className="demo-page bg-sky-50 text-slate-900 transition-colors duration-300">
       <header className="sticky top-0 z-50 border-b border-sky-100 bg-white/95 backdrop-blur">
         <nav className="mx-auto flex demo-shell flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           <a href="#home" className="text-xl font-extrabold text-sky-900">
             CleanWash Laundry
           </a>
-          <div className="-mx-2 flex gap-2 overflow-x-auto pb-1 text-sm font-semibold text-slate-700 sm:mx-0 sm:flex-wrap sm:justify-end sm:overflow-visible sm:pb-0">
+          <div className="flex items-center gap-3"><div className="-mx-2 flex gap-2 overflow-x-auto pb-1 text-sm font-semibold text-slate-700 sm:mx-0 sm:flex-wrap sm:justify-end sm:overflow-visible sm:pb-0">
             {navItems.map((item) => (
               <a key={item.href} href={item.href} className="rounded-md px-2 py-1 hover:text-sky-700">
                 {item.label}
               </a>
             ))}
-          </div>
+          </div></div>
         </nav>
       </header>
 
@@ -325,3 +326,11 @@ export default function CleanWashLaundryDemoPage() {
     </div>
   );
 }
+
+
+
+
+
+
+
+

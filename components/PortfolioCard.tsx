@@ -10,20 +10,25 @@ type PortfolioCardProps = {
 export function PortfolioCard({ project }: PortfolioCardProps) {
   const isExternalDemo = project.demoUrl.startsWith("http");
   const demoLinkClass =
-    "focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold text-navy-950 transition hover:-translate-y-0.5 hover:border-navy-300 hover:bg-navy-50";
+    "focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-glass-border bg-glass px-4 py-2 text-sm font-bold text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/15 hover:bg-glass-light hover:text-white";
 
   return (
-    <article className="group rounded-2xl border border-slate-200 bg-white p-3 shadow-soft transition duration-300 hover:-translate-y-1.5 hover:border-blue-200 hover:shadow-premium sm:p-4 lg:rounded-[1.75rem]">
+    <article className="group glass-card rounded-3xl p-3 shadow-soft transition-all duration-500 hover:-translate-y-2 hover:shadow-glow hover:border-accent-blue/20 sm:p-4">
       <MockupCard project={project} />
       <div className="mt-5 px-1 pb-1 sm:mt-6">
-        <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-navy-700">
+        <span className="rounded-full bg-accent-blue/15 px-3 py-1 text-xs font-bold text-accent-blue">
           {project.category}
         </span>
-        <h3 className="mt-4 text-xl font-extrabold tracking-normal text-navy-950 sm:text-2xl">{project.name}</h3>
-        <p className="mt-3 leading-7 text-slate-600">{project.description}</p>
+        <h3 className="mt-4 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+          {project.name}
+        </h3>
+        <p className="mt-3 leading-7 text-slate-400">{project.description}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {project.tech.map((item) => (
-            <span key={item} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">
+            <span
+              key={item}
+              className="rounded-full bg-glass-strong px-3 py-1 text-xs font-bold text-slate-400"
+            >
               {item}
             </span>
           ))}
@@ -31,18 +36,13 @@ export function PortfolioCard({ project }: PortfolioCardProps) {
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link
             href={`/portfolio/${project.slug}`}
-            className="focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-navy-500 px-4 py-2 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-navy-600"
+            className="focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-navy-500 to-navy-600 px-4 py-2 text-sm font-bold text-white shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow-lg"
           >
             Detail project
             <ArrowRight size={17} aria-hidden="true" />
           </Link>
           {isExternalDemo ? (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noreferrer"
-              className={demoLinkClass}
-            >
+            <a href={project.demoUrl} target="_blank" rel="noreferrer" className={demoLinkClass}>
               Demo
               <ExternalLink size={17} aria-hidden="true" />
             </a>

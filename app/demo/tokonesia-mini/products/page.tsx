@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import { TokonesiaProductBrowser } from "@/components/demo/TokonesiaProductBrowser";
+import { DemoReveal } from "@/components/demo/DemoReveal";
 import { buildTokonesiaWhatsAppUrl } from "@/data/tokonesia-products";
 
 export const metadata: Metadata = {
@@ -22,13 +23,13 @@ export default async function TokonesiaProductsPage({
   const resolvedSearchParams = await searchParams;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="demo-page min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300">
       <header className="border-b border-slate-200 bg-white">
         <nav className="mx-auto flex demo-shell flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           <Link href="/demo/tokonesia-mini" className="text-xl font-extrabold text-slate-950">
             TokoNesia Mini
           </Link>
-          <a
+          <div className="flex items-center gap-3"><a
             href={buildTokonesiaWhatsAppUrl()}
             target="_blank"
             rel="noreferrer"
@@ -36,7 +37,7 @@ export default async function TokonesiaProductsPage({
           >
             <MessageCircle size={17} aria-hidden="true" />
             Order WhatsApp
-          </a>
+          </a></div>
         </nav>
       </header>
 
@@ -49,7 +50,7 @@ export default async function TokonesiaProductsPage({
             <ArrowLeft size={18} aria-hidden="true" />
             Kembali ke homepage
           </Link>
-          <div className="mt-8 max-w-2xl">
+          <DemoReveal className="mt-8 max-w-2xl">
             <p className="text-sm font-bold uppercase tracking-normal text-blue-700">
               Semua Produk
             </p>
@@ -60,13 +61,23 @@ export default async function TokonesiaProductsPage({
               Gunakan search sederhana dan filter kategori untuk menemukan produk yang
               paling sesuai.
             </p>
-          </div>
+          </DemoReveal>
 
-          <div className="mt-10">
+          <DemoReveal className="mt-10">
             <TokonesiaProductBrowser initialCategory={resolvedSearchParams?.category} />
-          </div>
+          </DemoReveal>
         </div>
       </main>
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+

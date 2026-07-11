@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Dewa Web Service",
-  tagline: "Website profesional untuk UMKM yang ingin terlihat lebih dipercaya",
+  tagline: "Website yang bekerja keras untuk bisnis kamu.",
   description:
-    "Jasa pembuatan website murah, cepat, dan profesional untuk meningkatkan kredibilitas bisnis kecil, UMKM, dan personal brand.",
+    "Jasa pembuatan website untuk membantu UMKM, bisnis lokal, dan personal brand tampil kredibel, mudah dipahami, dan mudah dihubungi.",
   url: "https://dewawebservice.vercel.app",
   whatsappNumber: "6285606194973",
   whatsappDisplay: "+62 856-0619-4973",

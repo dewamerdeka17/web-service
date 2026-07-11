@@ -29,10 +29,10 @@ export function PortfolioFilter({ projects }: PortfolioFilterProps) {
             key={category}
             type="button"
             onClick={() => setActiveCategory(category)}
-            className={`focus-ring min-h-10 rounded-full px-4 py-2 text-sm font-semibold transition ${
+            className={`focus-ring min-h-10 rounded-full px-5 py-2 text-sm font-semibold transition-all duration-300 ${
               category === activeCategory
-                ? "bg-navy-500 text-white shadow-glow"
-                : "border border-slate-300 bg-white text-slate-700 shadow-sm hover:border-navy-300 hover:bg-navy-50"
+                ? "bg-gradient-to-b from-navy-500 to-navy-600 text-white shadow-glow"
+                : "border border-glass-border bg-glass text-slate-400 hover:bg-glass-light hover:text-white"
             }`}
           >
             {category}

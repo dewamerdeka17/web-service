@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { PageTransition } from "@/components/PageTransition";
 import { SmoothHashScroll } from "@/components/SmoothHashScroll";
 import { siteConfig } from "@/data/site";
 
@@ -14,6 +15,9 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  alternates: {
+    canonical: siteConfig.url
+  },
   title: {
     default: `${siteConfig.name} | Jasa Pembuatan Website UMKM`,
     template: `%s | ${siteConfig.name}`
@@ -27,7 +31,8 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: "id_ID",
-    type: "website"
+    type: "website",
+    images: [{ url: "/images/dewa-web-service-logo.svg", alt: "Dewa Web Service" }]
   },
   robots: {
     index: true,
@@ -44,11 +49,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={inter.variable}>
-      <body className="font-sans antialiased">
+    <html lang="id" className={`${inter.variable} dark`} data-scroll-behavior="smooth">
+      <body className="font-sans antialiased bg-surface text-slate-200">
         <SmoothHashScroll />
         <Navbar />
-        <main>{children}</main>
+        <main>
+          <PageTransition>{children}</PageTransition>
+        </main>
         <Footer />
       </body>
     </html>

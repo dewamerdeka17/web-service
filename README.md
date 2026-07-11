@@ -3,11 +3,11 @@
 Dewa Web Service adalah website promosi jasa pembuatan website untuk UMKM, toko kecil, jasa lokal, dan personal brand. Fokus utamanya sederhana: menjelaskan layanan dengan rapi, menampilkan paket harga secara jelas, lalu mengarahkan calon pelanggan untuk konsultasi lewat WhatsApp.
 
 Website live:
-[https://web-service-eight-bice.vercel.app/](https://web-service-eight-bice.vercel.app/)
+[https://dewawebservice.vercel.app/](https://dewawebservice.vercel.app/)
 
 ## Tentang Project
 
-Project ini dibuat sebagai landing page bisnis yang ringan, responsif, dan mudah dipahami dari perangkat mobile. Di dalamnya sudah ada bagian layanan, paket harga, portfolio demo, alur pemesanan, testimoni, FAQ, dan CTA kontak.
+Project ini dibuat sebagai landing page bisnis yang ringan, responsif, dan mudah dipahami dari perangkat mobile. Di dalamnya sudah ada bagian layanan, paket harga, portfolio demo, alur pemesanan, skenario kebutuhan usaha, FAQ, dan CTA kontak.
 
 Selain halaman utama, website ini juga punya beberapa demo portfolio seperti website warung kopi, laundry, service laptop, dan katalog produk. Demo tersebut dipakai sebagai contoh bentuk website yang bisa ditawarkan ke calon client.
 
@@ -15,9 +15,9 @@ Selain halaman utama, website ini juga punya beberapa demo portfolio seperti web
 
 - Landing page jasa website untuk UMKM
 - Paket harga: Hemat, Standar, dan Premium
-- Portfolio project dengan halaman detail
+- Portfolio demo dengan halaman detail
 - Demo website untuk beberapa jenis usaha
-- CTA WhatsApp di beberapa titik penting
+- CTA WhatsApp di beberapa titik penting dengan pesan terisi otomatis
 - Halaman kontak dengan WhatsApp, email, dan lokasi
 - Sitemap dinamis untuk halaman utama, portfolio, demo, dan produk katalog
 - Tampilan responsive untuk HP, tablet, dan desktop

@@ -11,6 +11,7 @@ import {
   Utensils,
   Wifi
 } from "lucide-react";
+import { DemoReveal } from "@/components/demo/DemoReveal";
 
 export const metadata: Metadata = {
   title: "Kopi Senja - Warung Kopi Lokal",
@@ -138,13 +139,13 @@ function SectionTitle({
   description?: string;
 }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <DemoReveal className="mx-auto max-w-2xl text-center">
       <p className="text-sm font-bold uppercase tracking-normal text-amber-700">{eyebrow}</p>
       <h2 className="mt-3 text-3xl font-bold tracking-normal text-stone-950 sm:text-4xl">
         {title}
       </h2>
       {description ? <p className="mt-4 leading-7 text-stone-600">{description}</p> : null}
-    </div>
+    </DemoReveal>
   );
 }
 
@@ -156,13 +157,13 @@ export default function KopiSenjaDemoPage() {
           <a href="#home" className="text-xl font-extrabold tracking-normal text-amber-950">
             Kopi Senja
           </a>
-          <div className="-mx-2 flex gap-2 overflow-x-auto pb-1 text-sm font-semibold text-stone-700 sm:mx-0 sm:flex-wrap sm:justify-end sm:overflow-visible sm:pb-0">
+          <div className="flex items-center gap-3"><div className="-mx-2 flex gap-2 overflow-x-auto pb-1 text-sm font-semibold text-stone-700 sm:mx-0 sm:flex-wrap sm:justify-end sm:overflow-visible sm:pb-0">
             {navItems.map((item) => (
               <a key={item.href} href={item.href} className="rounded-md px-2 py-1 hover:text-amber-800">
                 {item.label}
               </a>
             ))}
-          </div>
+          </div></div>
         </nav>
       </header>
 
@@ -477,3 +478,11 @@ export default function KopiSenjaDemoPage() {
     </div>
   );
 }
+
+
+
+
+
+
+
+

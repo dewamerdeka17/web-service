@@ -2,13 +2,18 @@
 
 import { useEffect } from "react";
 
-function animateToTarget(target: HTMLElement) {
+function getScrollTargetY(target: HTMLElement) {
+  if (target.id === "kontak") {
+    return document.documentElement.scrollHeight - window.innerHeight;
+  }
+
   const stickyHeader =
     document.querySelector("header.sticky")?.getBoundingClientRect().height ?? 72;
-  const targetY = Math.max(
-    target.getBoundingClientRect().top + window.scrollY - stickyHeader - 16,
-    0
-  );
+  return Math.max(target.getBoundingClientRect().top + window.scrollY - stickyHeader - 16, 0);
+}
+
+function animateToTarget(target: HTMLElement) {
+  const targetY = getScrollTargetY(target);
   const startY = window.scrollY;
   const distance = targetY - startY;
   const duration = 700;

@@ -51,21 +51,24 @@ export default function TokonesiaMiniDemoPage() {
   const visibleCategories = tokonesiaCategories.filter((category) => category !== "Semua");
 
   return (
-    <div id="home" className="bg-slate-50 text-slate-900">
+    <div id="home" className="demo-page bg-slate-50 text-slate-900 transition-colors duration-300">
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
         <nav className="mx-auto flex demo-shell flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
           <Link href="/demo/tokonesia-mini" className="text-xl font-extrabold text-slate-950">
             TokoNesia Mini
           </Link>
-          <div className="-mx-2 flex gap-2 overflow-x-auto pb-1 text-sm font-semibold text-slate-700 sm:mx-0 sm:flex-wrap sm:justify-end sm:overflow-visible sm:pb-0">
-            {navItems.map((item) => (
-              <a key={item.href} href={item.href} className="rounded-md px-2 py-1 hover:text-blue-700">
-                {item.label}
-              </a>
-            ))}
-            <Link href="/demo/tokonesia-mini/products" className="rounded-md px-2 py-1 text-blue-700 hover:text-blue-800">
-              Semua Produk
-            </Link>
+          <div className="flex items-center gap-3">
+            <div className="-mx-2 flex gap-2 overflow-x-auto pb-1 text-sm font-semibold text-slate-700 sm:mx-0 sm:flex-wrap sm:justify-end sm:overflow-visible sm:pb-0">
+              {navItems.map((item) => (
+                <a key={item.href} href={item.href} className="rounded-md px-2 py-1 hover:text-blue-700">
+                  {item.label}
+                </a>
+              ))}
+              <Link href="/demo/tokonesia-mini/products" className="rounded-md px-2 py-1 text-blue-700 hover:text-blue-800">
+                Semua Produk
+              </Link>
+            </div>
+            
           </div>
         </nav>
       </header>
@@ -297,3 +300,14 @@ export default function TokonesiaMiniDemoPage() {
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
+

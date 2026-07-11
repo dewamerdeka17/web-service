@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PortfolioPage() {
   return (
-    <section className="bg-slate-50 py-16 sm:py-24 lg:py-28">
+    <section className="bg-surface py-20 sm:py-28 lg:py-32">
       <div className="section-shell">
         <SectionHeader
           eyebrow="Portfolio"
@@ -19,7 +19,7 @@ export default function PortfolioPage() {
           description="Semua project di bawah ini adalah contoh konsep yang dapat disesuaikan dengan kebutuhan bisnis, konten, warna brand, dan paket yang dipilih."
           align="center"
         />
-        <div className="mt-10">
+        <div className="mt-12">
           <PortfolioFilter projects={portfolioProjects} />
         </div>
       </div>

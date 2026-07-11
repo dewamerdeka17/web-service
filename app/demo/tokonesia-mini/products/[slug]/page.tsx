@@ -7,6 +7,7 @@ import {
   buildTokonesiaWhatsAppUrl,
   tokonesiaProducts
 } from "@/data/tokonesia-products";
+import { DemoReveal } from "@/components/demo/DemoReveal";
 
 type ProductDetailPageProps = {
   params: Promise<{
@@ -45,18 +46,18 @@ export default async function TokonesiaProductDetailPage({ params }: ProductDeta
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="demo-page min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300">
       <header className="border-b border-slate-200 bg-white">
         <nav className="mx-auto flex demo-shell flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
           <Link href="/demo/tokonesia-mini" className="text-xl font-extrabold text-slate-950">
             TokoNesia Mini
           </Link>
-          <Link
+          <div className="flex items-center gap-3"><Link
             href="/demo/tokonesia-mini/products"
             className="text-sm font-bold text-blue-700 hover:text-blue-800"
           >
             Semua Produk
-          </Link>
+          </Link></div>
         </nav>
       </header>
 
@@ -71,7 +72,7 @@ export default async function TokonesiaProductDetailPage({ params }: ProductDeta
           </Link>
 
           <div className="mt-8 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-            <div className="relative min-h-[280px] overflow-hidden rounded-lg bg-white shadow-sm sm:min-h-[380px] lg:min-h-[460px]">
+            <DemoReveal className="relative min-h-[280px] overflow-hidden rounded-lg bg-white shadow-sm sm:min-h-[380px] lg:min-h-[460px]">
               <Image
                 src={product.image}
                 alt={product.name}
@@ -80,8 +81,8 @@ export default async function TokonesiaProductDetailPage({ params }: ProductDeta
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="object-cover"
               />
-            </div>
-            <div>
+            </DemoReveal>
+            <DemoReveal delay={0.1}>
               <span className="rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-700">
                 {product.category}
               </span>
@@ -117,7 +118,7 @@ export default async function TokonesiaProductDetailPage({ params }: ProductDeta
                 <MessageCircle size={19} aria-hidden="true" />
                 Order {product.name}
               </a>
-            </div>
+            </DemoReveal>
           </div>
 
           <div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -138,3 +139,13 @@ export default async function TokonesiaProductDetailPage({ params }: ProductDeta
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+

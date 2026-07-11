@@ -15,6 +15,7 @@ import {
   Wrench,
   Wifi
 } from "lucide-react";
+import { DemoReveal } from "@/components/demo/DemoReveal";
 
 export const metadata: Metadata = {
   title: "FixComp Service - Service Laptop Bergaransi",
@@ -117,13 +118,13 @@ function SectionTitle({
   description?: string;
 }) {
   return (
-    <div className="mx-auto max-w-2xl text-center">
+    <DemoReveal className="mx-auto max-w-2xl text-center">
       <p className="text-sm font-bold uppercase tracking-normal text-cyan-300">{eyebrow}</p>
       <h2 className="mt-3 text-3xl font-bold tracking-normal text-white sm:text-4xl">
         {title}
       </h2>
       {description ? <p className="mt-4 leading-7 text-slate-300">{description}</p> : null}
-    </div>
+    </DemoReveal>
   );
 }
 
@@ -135,13 +136,13 @@ export default function FixCompServiceDemoPage() {
           <a href="#home" className="text-xl font-extrabold text-white">
             FixComp Service
           </a>
-          <div className="-mx-2 flex gap-2 overflow-x-auto pb-1 text-sm font-semibold text-slate-300 sm:mx-0 sm:flex-wrap sm:justify-end sm:overflow-visible sm:pb-0">
+          <div className="flex items-center gap-3"><div className="-mx-2 flex gap-2 overflow-x-auto pb-1 text-sm font-semibold text-slate-300 sm:mx-0 sm:flex-wrap sm:justify-end sm:overflow-visible sm:pb-0">
             {navItems.map((item) => (
               <a key={item.href} href={item.href} className="rounded-md px-2 py-1 hover:text-cyan-300">
                 {item.label}
               </a>
             ))}
-          </div>
+          </div></div>
         </nav>
       </header>
 
@@ -212,7 +213,7 @@ export default function FixCompServiceDemoPage() {
 
         <section id="layanan" className="bg-white py-16 text-slate-950 sm:py-20">
           <div className="mx-auto demo-shell">
-            <div className="mx-auto max-w-2xl text-center">
+            <DemoReveal className="mx-auto max-w-2xl text-center">
               <p className="text-sm font-bold uppercase tracking-normal text-cyan-700">
                 Layanan Service
               </p>
@@ -223,7 +224,7 @@ export default function FixCompServiceDemoPage() {
                 Setiap layanan diberi deskripsi singkat agar calon pelanggan cepat memahami
                 solusi yang tersedia.
               </p>
-            </div>
+            </DemoReveal>
             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => {
                 const Icon = service.icon;
@@ -389,3 +390,13 @@ export default function FixCompServiceDemoPage() {
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+
